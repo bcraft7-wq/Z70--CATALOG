@@ -102,4 +102,3 @@ function formatProviders(data, region) {
       buy: clean(result.buy)
     }
   };
-      }
