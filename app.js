@@ -1,3 +1,4 @@
+
 const { API, user } = window.__AV;
 const $ = (s) => document.querySelector(s);
 const TABS = [
@@ -168,8 +169,17 @@ function pOpen(x,n){P.x=x;P.ep=n||1;P.t=0;P.on=true;$('#pt').textContent=x.name;
 async function pLand(){const pl=$('#pl');try{if(!document.fullscreenElement)await pl.requestFullscreen()}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}pRot()}
 function pRot(){$('#pl').classList.toggle('rot',isP()&&window.innerHeight>window.innerWidth)}
 addEventListener('resize',()=>setTimeout(pRot,150));document.addEventListener('fullscreenchange',()=>setTimeout(pRot,150));
-function pSrc(){const v=V(),pl=$('#pl');pl.classList.toggle('hv',!!P.src);if(P.src){v.src=P.src;v.volume=P.vol/100;v.play().catch(()=>{});P.dur=0}else{try{v.removeAttribute('src');v.load()}catch(e){}P.dur=1415}
- $('#sim').innerHTML=P.src?'':'واجهة المشغّل جاهزة.<br>أضف رابط فيديو مباشر (MP4) تملك حق عرضه من الإعدادات ليبدأ التشغيل.'}
+function pSrc(){
+  const v=V(),pl=$('#pl');
+  pl.classList.toggle('hv',!!P.src);
+  if(P.src){
+    v.src=P.src;v.volume=P.vol/100;v.play().catch(()=>{});P.dur=0;
+  }else{
+    try{v.removeAttribute('src');v.load()}catch(e){}
+    P.dur=1415;
+  }
+  $('#sim').textContent=P.src?'':'لم يتم ربط مصدر تشغيل لهذا العمل حتى الآن.';
+}
 function pUI(){const v=V(),t=P.src?v.currentTime||0:P.t,d=P.src?v.duration||0:P.dur;
  $('#pe').textContent='الحلقة '+P.ep;$('#tc').textContent=fmt(t);$('#td').textContent=fmt(d);$('#sk').value=d?t/d*1000:0;
  const ic=n=>`<svg class="i f"><use href="#${n}"/></svg>`,pl=P.on?ic('pause'):ic('play');$('#bp').innerHTML=pl;$('#bp2').innerHTML=pl;
@@ -181,7 +191,7 @@ function pEp(n){const m=Math.min(P.x.eps,9999);if(n<1||n>m){toast('لا توجد
 function pPanel(k){const e=$('#pn');if(!k||e.dataset.k===k&&e.classList.contains('open')){e.className='pnl';e.dataset.k='';return}
  e.dataset.k=k;e.className='pnl open';const x=P.x,X=`<button data-pn="" aria-label="إغلاق"><svg class="i"><use href="#x"/></svg></button>`;
  if(k==='eps'){const n=Math.min(x.eps,40);e.innerHTML=`<div class="ph"><h3>الحلقات</h3>${X}</div><p class="sub">${x.eps} حلقة · اختر الحلقة</p>`+Array.from({length:n},(_,i)=>`<button class="er ${P.ep===i+1?'on':''}" data-e="${i+1}"><span>${String(i+1).padStart(2,'0')}</span><b>الحلقة ${i+1}</b><small>${P.ep===i+1?'قيد التشغيل':''}</small></button>`).join('')}
- else if(k==='set'){e.innerHTML=`<div class="ph"><h3>إعدادات المشغل</h3>${X}</div><label>جودة المشاهدة</label><div class="chips">${[['auto','تلقائي'],['1080','1080p'],['720','720p'],['480','480p']].map(([a,b])=>`<button class="${P.q===a?'on':''}" data-q="${a}">${b}</button>`).join('')}</div><label>مستوى الصوت</label><input type="range" id="vl" min="0" max="100" value="${P.vol}"><label>رابط الفيديو (MP4)</label><input type="url" id="vu" placeholder="https://" value="${P.src}"><button class="btn p" data-a="apply" style="width:100%;justify-content:center">تطبيق</button>`}
+ else if(k==='set'){e.innerHTML=`<div class="ph"><h3>إعدادات المشغل</h3>${X}</div><label>جودة المشاهدة</label><div class="chips">${[['auto','تلقائي'],['1080','1080p'],['720','720p'],['480','480p']].map(([a,b])=>`<button class="${P.q===a?'on':''}" data-q="${a}">${b}</button>`).join('')}</div><label>مستوى الصوت</label><input type="range" id="vl" min="0" max="100" value="${P.vol}">`}
  else if(k==='room'){e.innerHTML=`<div class="ph"><h3>غرفة المشاهدة</h3>${X}</div><p class="sub" style="display:flex;justify-content:space-between;align-items:center">المشاهدة الجماعية<button class="btn" data-a="invite">دعوة</button></p><div class="pw"><i></i>Agent Ra3d 👑</div><p class="sub">المضيف: Agent Ra3d · 1 مشارك</p><p class="sub" style="margin-top:12px">المضيف يقود المشاهدة؛ الجودة والصوت محليان لكل مشارك.</p><div class="pa"><button class="btn red" data-a="end">إنهاء</button><button class="btn" data-a="sync">مزامنة الآن</button></div>`}
  else{e.innerHTML=`<div class="ph"><h3>داخل الأكتيفيتي · 1</h3>${X}</div><div class="pw" style="margin:14px 0"><i></i>Agent Ra3d · الأونر</div><p class="sub">التصفح والبحث والتشغيل بيدك.</p><button class="btn" data-a="sync" style="width:100%;justify-content:center;margin-top:12px">تحديث المزامنة</button>`}}
 $('#pl').onclick=e=>{const g=s=>e.target.closest(s);let t;
@@ -195,7 +205,6 @@ $('#pl').onclick=e=>{const g=s=>e.target.closest(s);let t;
   else if(a==='vol'){P.mute=!P.mute;V().muted=P.mute;pUI()}
   else if(a==='subs'){P.subs=!P.subs;toast(P.subs?'الترجمة: تعمل':'الترجمة: متوقفة');pUI()}
   else if(a==='fs'){try{document.fullscreenElement?document.exitFullscreen():$('#pl').requestFullscreen()}catch(x){toast('ملء الشاشة غير متاح')}}
-  else if(a==='apply'){P.src=$('#vu').value.trim();pSrc();pUI();toast(P.src?'تم تحميل الفيديو':'تمت إزالة الرابط')}
   else if(a==='invite')toast('تم نسخ رابط الدعوة');else if(a==='sync')toast('تمت المزامنة');else if(a==='end'){toast('تم إنهاء الغرفة');pPanel(null)}
   return}
  if(!g('.pnl')&&!g('.pb2'))$('#ctl').classList.toggle('hide')};
