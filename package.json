@@ -1,23 +1,9 @@
 {
-  "name": "z-catalog",
+  "name": "z70-platform",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "build": "node organize.js && vite build",
-    "start": "node organize.js && node src/index.js",
-    "register": "node src/register.js"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "dependencies": {
-    "@discord/embedded-app-sdk": "latest",
-    "discord.js": "^14.18.0",
-    "dotenv": "^16.4.5",
-    "express": "^4.21.0"
-  },
-  "devDependencies": {
-    "vite": "^5.4.0"
-  }
+  "engines": {"node": ">=20"},
+  "scripts": {"dev": "vite --host 0.0.0.0", "build": "vite build", "start": "node server/index.js"},
+  "dependencies": {"@vitejs/plugin-basic-ssl": "^1.1.0", "discord.js": "^14.18.0", "dotenv": "^16.4.5", "express": "^4.21.2", "vite": "^5.4.14"}
 }
